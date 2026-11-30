@@ -85,6 +85,7 @@ from src.services.leave_service import LeaveService
 from src.services.library_service import LibraryService
 from src.services.notification_service import NotificationService
 from src.services.placement_service import PlacementService
+from src.services.rbac_service import RbacService
 from src.services.scholarship_service import ScholarshipService
 from src.services.student_service import StudentService
 from src.services.timetable_service import TimetableService
@@ -1839,6 +1840,28 @@ def seed():
             )
             print("   * 4 institutional broadcast and targeted alert notices seeded.")
         notif_cur.close()
+
+        # 21. Granular RBAC and Staff Workbench Customization
+        print("\n--> [21/21] Configuring Granular RBAC Permissions and Staff Workbenches...")
+        staff_cur = conn.cursor()
+        staff_cur.execute(
+            "SELECT id, username, role FROM users WHERE role IN ('registrar', 'placement_officer', 'bursar', 'health_officer');"
+        )
+        staff_rows = staff_cur.fetchall()
+        admin_ctx = {"id": 1, "username": "admin", "role": "admin"}
+        for s in staff_rows:
+            uid = s["id"]
+            role = s["role"]
+            if role == "registrar":
+                RbacService.update_user_permissions(conn, uid, ["reports:read", "students:write"], admin_user=admin_ctx)
+            elif role == "placement_officer":
+                RbacService.update_user_permissions(conn, uid, ["announcements:write", "reports:read"], admin_user=admin_ctx)
+            elif role == "bursar":
+                RbacService.update_user_permissions(conn, uid, ["reports:read"], admin_user=admin_ctx)
+            elif role == "health_officer":
+                RbacService.update_user_permissions(conn, uid, ["notifications:write"], admin_user=admin_ctx)
+        print(f"   * Configured granular custom permission overrides for {len(staff_rows)} departmental staff accounts.")
+        staff_cur.close()
 
     conn.close()
     print("\n" + "=" * 60)

@@ -1853,14 +1853,24 @@ def seed():
             uid = s["id"]
             role = s["role"]
             if role == "registrar":
-                RbacService.update_user_permissions(conn, uid, ["reports:read", "students:write"], admin_user=admin_ctx)
+                RbacService.update_user_permissions(
+                    conn, uid, ["reports:read", "students:write"], admin_user=admin_ctx
+                )
             elif role == "placement_officer":
-                RbacService.update_user_permissions(conn, uid, ["announcements:write", "reports:read"], admin_user=admin_ctx)
+                RbacService.update_user_permissions(
+                    conn, uid, ["announcements:write", "reports:read"], admin_user=admin_ctx
+                )
             elif role == "bursar":
-                RbacService.update_user_permissions(conn, uid, ["reports:read"], admin_user=admin_ctx)
+                RbacService.update_user_permissions(
+                    conn, uid, ["reports:read"], admin_user=admin_ctx
+                )
             elif role == "health_officer":
-                RbacService.update_user_permissions(conn, uid, ["notifications:write"], admin_user=admin_ctx)
-        print(f"   * Configured granular custom permission overrides for {len(staff_rows)} departmental staff accounts.")
+                RbacService.update_user_permissions(
+                    conn, uid, ["notifications:write"], admin_user=admin_ctx
+                )
+        print(
+            f"   * Configured granular custom permission overrides for {len(staff_rows)} departmental staff accounts."
+        )
         staff_cur.close()
 
     conn.close()

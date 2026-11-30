@@ -384,10 +384,11 @@ class FinanceService:
                 "payment_method": payment_in.payment_method.upper(),
                 "payment_date": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             }
-            recipient_email = invoice.get("student_email") or "student@institute.edu"
+            invoice_dict = dict(invoice)
+            recipient_email = invoice_dict.get("student_email") or "student@institute.edu"
             EmailService.send_fee_receipt_email(
                 recipient=recipient_email,
-                student_name=invoice["student_name"],
+                student_name=invoice_dict.get("student_name", "Student"),
                 payment_dict=receipt_payload,
                 async_send=True,
             )

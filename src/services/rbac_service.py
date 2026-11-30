@@ -268,3 +268,7 @@ class RBACService:
             "granted": granted,
             "reason": reason,
         }
+
+
+# Export alias for consistency
+RbacService = RBACService

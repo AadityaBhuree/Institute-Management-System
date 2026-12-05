@@ -93,6 +93,22 @@ def view_reset_password_page(
     )
 
 
+@router.get("/ui-suite", response_class=HTMLResponse)
+def view_ui_suite_preview(
+    request: Request,
+    current_user: Optional[dict] = Depends(get_current_user_optional),
+):
+    """Render the reusable UI/UX design specification & template suite preview."""
+    return templates.TemplateResponse(
+        request=request,
+        name="ui_suite_preview.html",
+        context={
+            "active_page": "ui_suite",
+            "current_user": current_user,
+        },
+    )
+
+
 @router.post("/login", response_class=HTMLResponse)
 async def handle_login_form(
     request: Request,

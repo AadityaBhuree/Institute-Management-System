@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% from "components/ui_suite.html" import response_shell, lead_summary, structured_section, code_block, compact_table, callout_note, action_chip_group %}
+
+{% block title %}UI/UX Template Suite — IMS Enterprise{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="/static/css/ui_suite.css">
+{% endblock %}
+
+{% block content %}
+<div class="page-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+  <div>
+    <h1 class="page-title">UI/UX Template Suite</h1>
+    <p class="page-subtitle">Modular, responsive component suite with Light/Dark tokens and zero horizontal overflow.</p>
+  </div>
+  <button type="button" id="suite-theme-toggle" class="btn btn-secondary" onclick="toggleSuiteTheme()">Switch to Light Mode</button>
+</div>
+
+{% call response_shell(id="ui-suite-shell", theme="dark") %}
+  {{ lead_summary("Use this modular component suite to present structured institutional guides, CLI runbooks, and compact telemetry without horizontal clipping down to 360px.") }}
+
+  {% call structured_section("1. Quick-Start Deployment", show_divider=false) %}
+    <ul>
+      <li><strong>Step 1 — Seed Demo Data:</strong> Populate all 18 academic and campus domains with realistic institutional records.</li>
+      <li><strong>Step 2 — Launch Server:</strong> Start the FastAPI ASGI worker with SQLite WAL mode enabled.</li>
+    </ul>
+    {{ code_block("bash", "python scripts/seed_demo_data.py && uvicorn src.app:app --host 127.0.0.1 --port 8000 --reload") }}
+  {% endcall %}
+
+  {% call structured_section("2. Institutional Token & Viewport Matrix", show_divider=true) %}
+    {{ compact_table(
+      ["Viewport", "Container Padding", "Max Width"],
+      [
+        ["Mobile / Drawer (360px)", "16px", "100%"],
+        ["Tablet / Desktop (>=768px)", "24px", "768px"]
+      ]
+    ) }}
+    {% call callout_note(title="Accessibility Tip", variant="tip") %}
+      All interactive chips, copy buttons, and tables support keyboard focus rings and respect <code>prefers-reduced-motion</code>.
+    {% endcall %}
+  {% endcall %}
+
+  <hr class="suite-divider" />
+
+  {{ action_chip_group("Suggested follow-up actions:", [
+    {"label": "Inspect Finance Ledger", "query": "Navigate to /finance"},
+    {"label": "Check RBAC Matrix", "query": "Navigate to /rbac"},
+    {"label": "Run Health Check", "query": "GET /health"}
+  ]) }}
+{% endcall %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/static/js/ui_suite.js"></script>
+{% endblock %}

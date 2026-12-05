@@ -1,0 +1,75 @@
+{% macro response_shell(id="ui-suite-shell", theme="dark") %}
+<div class="response-shell" id="{{ id }}" data-theme="{{ theme }}">
+  {{ caller() }}
+</div>
+{% endmacro %}
+
+{% macro lead_summary(text) %}
+<p class="lead-summary">{{ text }}</p>
+{% endmacro %}
+
+{% macro structured_section(title, show_divider=false) %}
+{% if show_divider %}
+<hr class="suite-divider" />
+{% endif %}
+<section class="structured-section">
+  <h3 class="structured-section-title">{{ title }}</h3>
+  <div class="structured-section-body">
+    {{ caller() }}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro code_block(language, code) %}
+<div class="suite-code-block">
+  <div class="suite-code-header">
+    <span class="suite-code-lang">{{ language }}</span>
+    <button type="button" class="suite-copy-btn" data-suite-copy aria-label="Copy code">Copy</button>
+  </div>
+  <pre class="suite-code-pre"><code>{{ code }}</code></pre>
+</div>
+{% endmacro %}
+
+{% macro compact_table(headers, rows) %}
+<div class="suite-compact-table-wrap">
+  <table class="suite-compact-table">
+    <thead>
+      <tr>
+        {% for h in headers %}
+        <th>{{ h }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        {% for cell in row %}
+        <td>{{ cell }}</td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro callout_note(title="", variant="info") %}
+<div class="suite-callout suite-callout--{{ variant }}">
+  {% if title %}
+  <div class="suite-callout-title">{{ title }}</div>
+  {% endif %}
+  <div>{{ caller() }}</div>
+</div>
+{% endmacro %}
+
+{% macro action_chip_group(prompt_label, chips) %}
+<div class="suite-chip-group">
+  <p class="suite-chip-prompt">{{ prompt_label }}</p>
+  <div class="suite-chip-row">
+    {% for chip in chips %}
+    <button type="button" class="suite-chip" data-suite-chip data-query="{{ chip.query }}">{{ chip.label }}</button>
+    {% endfor %}
+  </div>
+  <p id="suite-chip-feedback" class="suite-chip-prompt" aria-live="polite"></p>
+</div>
+{% endmacro %}

@@ -1,88 +1,127 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>IMS Enterprise — Unified Campus Operations</title>
-  <link rel="stylesheet" href="/static/css/ui_suite.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
+    :root,
+    [data-theme="light"] {
+      --bg-canvas: #f7f5f0;
+      --bg-card: #efece6;
+      --bg-card-hover: #e5e0d6;
+      --text-primary: #1c2420;
+      --text-secondary: #4c5952;
+      --border-subtle: rgba(28, 36, 32, 0.12);
+      --accent-forest: #1b3b2b;
+      --accent-sage: #4a7c59;
+      --btn-text: #f7f5f0;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0f1e17;
+      --bg-card: #172a21;
+      --bg-card-hover: #213a2e;
+      --text-primary: #f3f1ec;
+      --text-secondary: #c7d0c9;
+      --border-subtle: rgba(243, 241, 236, 0.12);
+      --accent-forest: #8fb996;
+      --accent-sage: #76a87f;
+      --btn-text: #0f1e17;
+    }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background-color: var(--suite-bg-primary);
-      color: var(--suite-text-primary);
-      font-family: "Inter", "Google Sans", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+    h1, h2, h3, .landing-brand {
+      font-family: "Fraunces", Georgia, serif;
+      letter-spacing: -0.02em;
     }
     .landing-nav {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 16px 24px;
+      padding: 18px 24px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-bottom: 1px solid var(--suite-border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 12px;
     }
     .landing-brand {
       font-weight: 600;
-      font-size: 1rem;
-      letter-spacing: -0.01em;
-      color: var(--suite-text-primary);
+      font-size: 1.25rem;
+      color: var(--text-primary);
       text-decoration: none;
     }
     .landing-nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .btn-ghost {
-      color: var(--suite-text-secondary);
+      color: var(--text-secondary);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 500;
       padding: 8px 14px;
       border-radius: 9999px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
     }
     .btn-ghost:hover {
-      background: var(--suite-bg-elevated);
-      color: var(--suite-text-primary);
+      background: var(--bg-card);
+      color: var(--text-primary);
     }
     .btn-primary-pill {
-      background: var(--suite-accent-primary);
-      color: #131314;
+      background: var(--accent-forest);
+      color: var(--btn-text);
       text-decoration: none;
       font-size: 0.875rem;
       font-weight: 600;
-      padding: 8px 18px;
+      padding: 10px 20px;
       border-radius: 9999px;
+      display: inline-block;
     }
     .landing-hero {
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto;
-      padding: 64px 24px 40px;
+      padding: 72px 24px 48px;
       text-align: center;
     }
     .landing-eyebrow {
       display: inline-block;
       font-size: 0.75rem;
       font-weight: 600;
-      color: var(--suite-accent-primary);
-      background: var(--suite-bg-elevated);
-      border: 1px solid var(--suite-border-subtle);
-      padding: 4px 12px;
+      color: var(--accent-sage);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 14px;
       border-radius: 9999px;
-      margin-bottom: 16px;
+      margin-bottom: 20px;
     }
     .landing-h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      margin: 0 0 16px;
+      font-size: clamp(2.25rem, 4.5vw, 3.35rem);
+      line-height: 1.12;
+      font-weight: 600;
+      margin: 0 0 18px;
     }
     .landing-sub {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: var(--suite-text-secondary);
-      margin: 0 auto 28px;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0 auto 32px;
       max-width: 620px;
     }
     .landing-ctas {
@@ -90,29 +129,31 @@
       justify-content: center;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-bottom: 48px;
     }
     .landing-trust {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      max-width: 760px;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      max-width: 780px;
       margin: 0 auto;
-      padding-top: 24px;
-      border-top: 1px solid var(--suite-border-subtle);
+      padding-top: 28px;
+      border-top: 1px solid var(--border-subtle);
     }
     .trust-stat-val {
-      font-size: 1.25rem;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.375rem;
       font-weight: 600;
-      color: var(--suite-text-primary);
+      color: var(--text-primary);
     }
     .trust-stat-lbl {
       font-size: 0.8125rem;
-      color: var(--suite-text-secondary);
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
     .role-section {
-      max-width: 820px;
-      margin: 24px auto 64px;
+      max-width: 840px;
+      margin: 16px auto 72px;
       padding: 0 24px;
     }
     .role-tabs {
@@ -122,38 +163,38 @@
       margin-bottom: 16px;
     }
     .role-tab {
-      background: var(--suite-bg-elevated);
-      color: var(--suite-text-secondary);
-      border: 1px solid var(--suite-border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
       border-radius: 9999px;
-      padding: 8px 16px;
+      padding: 8px 18px;
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
     }
     .role-tab[aria-selected="true"] {
-      background: var(--suite-accent-primary);
-      color: #131314;
+      background: var(--accent-forest);
+      color: var(--btn-text);
       border-color: transparent;
     }
     .role-panel {
-      background: var(--suite-bg-elevated);
-      border: 1px solid var(--suite-border-subtle);
-      border-radius: 12px;
-      padding: 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 28px;
     }
     .role-panel[hidden] {
       display: none;
     }
     .role-panel h2 {
-      font-size: 1.125rem;
-      margin: 0 0 8px;
+      font-size: 1.35rem;
+      margin: 0 0 10px;
     }
     .role-panel p {
-      font-size: 0.875rem;
-      color: var(--suite-text-secondary);
-      line-height: 1.55;
-      margin: 0 0 16px;
+      font-size: 0.9375rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin: 0 0 20px;
     }
   </style>
 </head>
@@ -164,6 +205,7 @@
       <a href="/portal" class="btn-ghost">Student Portal</a>
       <a href="/faculty-portal" class="btn-ghost">Faculty</a>
       <a href="/login" class="btn-ghost">Sign In</a>
+      <button type="button" id="landing-theme-btn" class="btn-ghost" onclick="toggleLandingTheme()">Dark Mode</button>
       <a href="/" class="btn-primary-pill">Open Dashboard</a>
     </nav>
   </header>
@@ -171,9 +213,9 @@
   <main>
     <section class="landing-hero">
       <span class="landing-eyebrow">18 Unified Campus &amp; Academic Domains</span>
-      <h1 class="landing-h1">Unified Campus Operations, Without the Fragmented Stack.</h1>
+      <h1 class="landing-h1">Unified Campus Operations, Cultivated for Clarity.</h1>
       <p class="landing-sub">
-        Automate admissions, course capacity, attendance sentinels, bursar ledgers, and verifiable digital IDs in one fast, role-aware platform.
+        Automate admissions, course capacity, attendance sentinels, bursar ledgers, and verifiable digital IDs in one calm, role-aware platform.
       </p>
       <div class="landing-ctas">
         <a href="/" class="btn-primary-pill">Launch Executive Dashboard</a>
@@ -194,7 +236,7 @@
           <div class="trust-stat-lbl">Hot Atomic Backups</div>
         </div>
         <div>
-          <div class="trust-stat-val">344 Tests</div>
+          <div class="trust-stat-val">346 Tests</div>
           <div class="trust-stat-lbl">100% Verified Suite</div>
         </div>
       </div>
@@ -239,6 +281,15 @@
         });
       });
     });
+
+    function toggleLandingTheme() {
+      var html = document.documentElement;
+      var current = html.getAttribute("data-theme") || "light";
+      var next = current === "light" ? "dark" : "light";
+      html.setAttribute("data-theme", next);
+      var btn = document.getElementById("landing-theme-btn");
+      if (btn) btn.textContent = next === "light" ? "Dark Mode" : "Light Mode";
+    }
   </script>
 </body>
 </html>

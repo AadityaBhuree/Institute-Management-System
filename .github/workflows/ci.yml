@@ -36,6 +36,8 @@ jobs:
           ruff format --check .
 
       - name: Run Pytest Test Suite with Coverage
+        env:
+          SECRET_KEY: ci_test_secret_key_for_github_actions_only
         run: |
           pytest -v --tb=short --cov=src --cov-report=term-missing --cov-report=xml:coverage.xml
 

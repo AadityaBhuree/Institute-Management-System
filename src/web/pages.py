@@ -93,6 +93,22 @@ def view_reset_password_page(
     )
 
 
+@router.get("/welcome", response_class=HTMLResponse)
+def view_landing_page(
+    request: Request,
+    current_user: Optional[dict] = Depends(get_current_user_optional),
+):
+    """Render the public enterprise landing page with role-based journeys."""
+    return templates.TemplateResponse(
+        request=request,
+        name="landing.html",
+        context={
+            "active_page": "welcome",
+            "current_user": current_user,
+        },
+    )
+
+
 @router.get("/ui-suite", response_class=HTMLResponse)
 def view_ui_suite_preview(
     request: Request,

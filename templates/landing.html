@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMS Enterprise — Unified Campus Operations</title>
+  <link rel="stylesheet" href="/static/css/ui_suite.css" />
+  <style>
+    body {
+      margin: 0;
+      background-color: var(--suite-bg-primary);
+      color: var(--suite-text-primary);
+      font-family: "Inter", "Google Sans", system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .landing-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--suite-border-subtle);
+    }
+    .landing-brand {
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: -0.01em;
+      color: var(--suite-text-primary);
+      text-decoration: none;
+    }
+    .landing-nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-ghost {
+      color: var(--suite-text-secondary);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 9999px;
+    }
+    .btn-ghost:hover {
+      background: var(--suite-bg-elevated);
+      color: var(--suite-text-primary);
+    }
+    .btn-primary-pill {
+      background: var(--suite-accent-primary);
+      color: #131314;
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 9999px;
+    }
+    .landing-hero {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 64px 24px 40px;
+      text-align: center;
+    }
+    .landing-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--suite-accent-primary);
+      background: var(--suite-bg-elevated);
+      border: 1px solid var(--suite-border-subtle);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      margin-bottom: 16px;
+    }
+    .landing-h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+    .landing-sub {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--suite-text-secondary);
+      margin: 0 auto 28px;
+      max-width: 620px;
+    }
+    .landing-ctas {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .landing-trust {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid var(--suite-border-subtle);
+    }
+    .trust-stat-val {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--suite-text-primary);
+    }
+    .trust-stat-lbl {
+      font-size: 0.8125rem;
+      color: var(--suite-text-secondary);
+    }
+    .role-section {
+      max-width: 820px;
+      margin: 24px auto 64px;
+      padding: 0 24px;
+    }
+    .role-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .role-tab {
+      background: var(--suite-bg-elevated);
+      color: var(--suite-text-secondary);
+      border: 1px solid var(--suite-border-subtle);
+      border-radius: 9999px;
+      padding: 8px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .role-tab[aria-selected="true"] {
+      background: var(--suite-accent-primary);
+      color: #131314;
+      border-color: transparent;
+    }
+    .role-panel {
+      background: var(--suite-bg-elevated);
+      border: 1px solid var(--suite-border-subtle);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .role-panel[hidden] {
+      display: none;
+    }
+    .role-panel h2 {
+      font-size: 1.125rem;
+      margin: 0 0 8px;
+    }
+    .role-panel p {
+      font-size: 0.875rem;
+      color: var(--suite-text-secondary);
+      line-height: 1.55;
+      margin: 0 0 16px;
+    }
+  </style>
+</head>
+<body>
+  <header class="landing-nav">
+    <a href="/welcome" class="landing-brand">IMS Enterprise</a>
+    <nav class="landing-nav-actions" aria-label="Primary">
+      <a href="/portal" class="btn-ghost">Student Portal</a>
+      <a href="/faculty-portal" class="btn-ghost">Faculty</a>
+      <a href="/login" class="btn-ghost">Sign In</a>
+      <a href="/" class="btn-primary-pill">Open Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="landing-hero">
+      <span class="landing-eyebrow">18 Unified Campus &amp; Academic Domains</span>
+      <h1 class="landing-h1">Unified Campus Operations, Without the Fragmented Stack.</h1>
+      <p class="landing-sub">
+        Automate admissions, course capacity, attendance sentinels, bursar ledgers, and verifiable digital IDs in one fast, role-aware platform.
+      </p>
+      <div class="landing-ctas">
+        <a href="/" class="btn-primary-pill">Launch Executive Dashboard</a>
+        <a href="/portal" class="btn-ghost">Explore Student Self-Service</a>
+      </div>
+
+      <div class="landing-trust">
+        <div>
+          <div class="trust-stat-val">18 Domains</div>
+          <div class="trust-stat-lbl">Admissions to Infirmary</div>
+        </div>
+        <div>
+          <div class="trust-stat-val">27-Cap RBAC</div>
+          <div class="trust-stat-lbl">8 Departmental Roles</div>
+        </div>
+        <div>
+          <div class="trust-stat-val">SQLite WAL</div>
+          <div class="trust-stat-lbl">Hot Atomic Backups</div>
+        </div>
+        <div>
+          <div class="trust-stat-val">344 Tests</div>
+          <div class="trust-stat-lbl">100% Verified Suite</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="role-section" aria-label="Role-Based Journeys">
+      <div class="role-tabs" role="tablist">
+        <button type="button" class="role-tab" role="tab" aria-selected="true" data-role="admin">Administrator</button>
+        <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="faculty">Faculty</button>
+        <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="student">Student</button>
+      </div>
+
+      <div class="role-panel" id="panel-admin" role="tabpanel">
+        <h2>Executive &amp; Bursar Control</h2>
+        <p>Monitor institutional KPIs, enforce 27-capability RBAC, audit fee collections, and run hot SQLite snapshots with zero downtime.</p>
+        <a href="/" class="btn-primary-pill">Go to Admin Dashboard</a>
+      </div>
+
+      <div class="role-panel" id="panel-faculty" role="tabpanel" hidden>
+        <h2>Teaching Workbench &amp; Grading</h2>
+        <p>Manage course rosters, mark session attendance in bulk, submit exam grades with automated GPA calculation, and track timetables.</p>
+        <a href="/faculty-portal" class="btn-primary-pill">Open Faculty Workbench</a>
+      </div>
+
+      <div class="role-panel" id="panel-student" role="tabpanel" hidden>
+        <h2>Student Self-Service Dossier</h2>
+        <p>View enrolled courses, attendance risk alerts, official transcripts, fee invoices, and verifiable QR digital ID cards.</p>
+        <a href="/portal" class="btn-primary-pill">Open Student Portal</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    document.querySelectorAll(".role-tab").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var target = tab.getAttribute("data-role");
+        document.querySelectorAll(".role-tab").forEach(function (t) {
+          t.setAttribute("aria-selected", t === tab ? "true" : "false");
+        });
+        document.querySelectorAll(".role-panel").forEach(function (panel) {
+          panel.hidden = panel.id !== "panel-" + target;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

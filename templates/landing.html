@@ -196,6 +196,18 @@
       line-height: 1.6;
       margin: 0 0 20px;
     }
+    .btn-ghost:focus-visible,
+    .btn-primary-pill:focus-visible,
+    .role-tab:focus-visible {
+      outline: 2px solid var(--accent-forest);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -243,25 +255,25 @@
     </section>
 
     <section class="role-section" aria-label="Role-Based Journeys">
-      <div class="role-tabs" role="tablist">
-        <button type="button" class="role-tab" role="tab" aria-selected="true" data-role="admin">Administrator</button>
-        <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="faculty">Faculty</button>
-        <button type="button" class="role-tab" role="tab" aria-selected="false" data-role="student">Student</button>
+      <div class="role-tabs" role="tablist" aria-label="Role-Based Journeys">
+        <button type="button" id="tab-admin" class="role-tab" role="tab" aria-selected="true" aria-controls="panel-admin" data-role="admin">Administrator</button>
+        <button type="button" id="tab-faculty" class="role-tab" role="tab" aria-selected="false" aria-controls="panel-faculty" data-role="faculty">Faculty</button>
+        <button type="button" id="tab-student" class="role-tab" role="tab" aria-selected="false" aria-controls="panel-student" data-role="student">Student</button>
       </div>
 
-      <div class="role-panel" id="panel-admin" role="tabpanel">
+      <div class="role-panel" id="panel-admin" role="tabpanel" aria-labelledby="tab-admin">
         <h2>Executive &amp; Bursar Control</h2>
         <p>Monitor institutional KPIs, enforce 27-capability RBAC, audit fee collections, and run hot SQLite snapshots with zero downtime.</p>
         <a href="/" class="btn-primary-pill">Go to Admin Dashboard</a>
       </div>
 
-      <div class="role-panel" id="panel-faculty" role="tabpanel" hidden>
+      <div class="role-panel" id="panel-faculty" role="tabpanel" aria-labelledby="tab-faculty" hidden>
         <h2>Teaching Workbench &amp; Grading</h2>
         <p>Manage course rosters, mark session attendance in bulk, submit exam grades with automated GPA calculation, and track timetables.</p>
         <a href="/faculty-portal" class="btn-primary-pill">Open Faculty Workbench</a>
       </div>
 
-      <div class="role-panel" id="panel-student" role="tabpanel" hidden>
+      <div class="role-panel" id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden>
         <h2>Student Self-Service Dossier</h2>
         <p>View enrolled courses, attendance risk alerts, official transcripts, fee invoices, and verifiable QR digital ID cards.</p>
         <a href="/portal" class="btn-primary-pill">Open Student Portal</a>
@@ -270,15 +282,25 @@
   </main>
 
   <script>
-    document.querySelectorAll(".role-tab").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var target = tab.getAttribute("data-role");
-        document.querySelectorAll(".role-tab").forEach(function (t) {
-          t.setAttribute("aria-selected", t === tab ? "true" : "false");
-        });
-        document.querySelectorAll(".role-panel").forEach(function (panel) {
-          panel.hidden = panel.id !== "panel-" + target;
-        });
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".role-tab"));
+    function activateTab(tab) {
+      var target = tab.getAttribute("data-role");
+      tabs.forEach(function (t) {
+        t.setAttribute("aria-selected", t === tab ? "true" : "false");
+      });
+      document.querySelectorAll(".role-panel").forEach(function (panel) {
+        panel.hidden = panel.id !== "panel-" + target;
+      });
+    }
+    tabs.forEach(function (tab, idx) {
+      tab.addEventListener("click", function () { activateTab(tab); });
+      tab.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          var next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+          next.focus();
+          activateTab(next);
+        }
       });
     });
 
